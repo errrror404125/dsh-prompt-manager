@@ -1,0 +1,58 @@
+# dsh-prompt-manager example config (copy to $DSH_HOME/prompt-manager/config.yaml)
+version: 1
+enabled: true
+
+blocks:
+  # - id: example-block
+  #   inline: "Text added for matching targets"
+  #   position:
+  #     after: deployment:persona-suffix
+  #   when:
+  #     agentKind: main
+
+sources:
+  # Persona sections only for the main (communicating) agent.
+  - id: persona-main-only
+    match:
+      - 'deployment:persona*'
+      - 'persona'
+      - 'persona-*'
+    action: drop
+    when:
+      agentKind: subagent
+
+  # dsh-purge / dshpg sections stay only for DeepSeek provider or model.
+  - id: purge-deepseek-provider-keep
+    match: ['dsh-purge*', 'dshpg-*']
+    action: keep
+    when:
+      provider: 'deepseek*'
+
+  - id: purge-deepseek-model-keep
+    match: ['dsh-purge*', 'dshpg-*']
+    action: keep
+    when:
+      model: 'deepseek*'
+
+  - id: purge-deepseek-keep
+    match: ['dsh-purge*', 'dshpg-*']
+    action: drop
+    when:
+      provider: '*'
+
+rewriters:
+  - id: dsh-purge
+    sections: ['dsh-purge*', 'dshpg-*']
+    action: keep
+    when:
+      provider: 'deepseek*'
+  - id: dsh-purge
+    sections: ['dsh-purge*', 'dshpg-*']
+    action: keep
+    when:
+      model: 'deepseek*'
+  - id: dsh-purge
+    sections: ['dsh-purge*', 'dshpg-*']
+    action: cancel
+    when:
+      provider: '*'

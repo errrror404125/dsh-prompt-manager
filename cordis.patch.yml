@@ -1,0 +1,8 @@
+# dsh-prompt-manager bundle layer: mount the plugin row when this package is enabled as a DSH bundle.
+# A profile cordis.patch.yml can also mount it explicitly with an insert entry:
+#   - insert:
+#       - id: dsh-prompt-manager
+#         name: dsh-prompt-manager
+- insert:
+    - id: dsh-prompt-manager
+      name: dsh-prompt-manager
