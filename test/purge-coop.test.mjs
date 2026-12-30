@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { apply as applyPlugin, name as pluginName, inject as pluginInject } from '../lib/index.js';
+import { sessionProjectionsStub } from './helpers.mjs';
 
 const profileDir = process.env.DSH_PROFILE_DIR || path.join(os.homedir(), '.dsh', 'profiles', 'web');
 const req = createRequire(path.join(profileDir, 'package.json'));
@@ -63,6 +64,7 @@ test('prompt-manager wraps outside a purge-like guard and cancel restores the pr
   }));
   const root = new Context();
   try {
+    await root.plugin(sessionProjectionsStub());
     await root.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'PERSONA', personaSuffix: '' });
     root.systemPrompt.section({ name: 'native:dropped', order: 200, text: 'NATIVE' });
     const stub = installPurgeStub(root);

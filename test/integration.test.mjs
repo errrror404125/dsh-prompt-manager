@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { pathToFileURL } from 'node:url';
 import { apply as applyPlugin, name as pluginName, inject as pluginInject } from '../lib/index.js';
+import { sessionProjectionsStub } from './helpers.mjs';
 
 const profileDir = process.env.DSH_PROFILE_DIR || path.join(os.homedir(), '.dsh', 'profiles', 'web');
 const req = createRequire(path.join(profileDir, 'package.json'));
@@ -25,6 +26,7 @@ test('plugin wraps the real Cordis SystemPrompt assemble per target', async () =
   }));
   const root = new Context();
   try {
+    await root.plugin(sessionProjectionsStub());
     await root.plugin(SystemPrompt, { includeHarnessIdentity: false, personaPrefix: 'PERSONA', personaSuffix: '' });
     root.systemPrompt.section({ name: 'tool:cron', order: 1500, text: 'CRON TOOL' });
     const plugin = root.plugin({ name: pluginName, inject: pluginInject, apply: function (ctx) { return applyPlugin(ctx, { configPath: configPath, traceFile: traceFile }); } });
